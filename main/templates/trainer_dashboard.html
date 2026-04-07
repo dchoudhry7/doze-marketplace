@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Trainer Dashboard
+{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">Trainer Dashboard</h2>
+
+  {% if enrollments %}
+    <div class="card shadow-sm p-3">
+      <h5 class="mb-3 fw-bold">Your Clients</h5>
+
+      <table class="table table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Client</th>
+            <th>Program</th>
+            <th>Price</th>
+            <th>Start Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for enrollment in enrollments %}
+            <tr>
+              <td>{{ enrollment.client.username }}</td>
+              <td>{{ enrollment.program.title }}</td>
+              <td>₹{{ enrollment.program.price }}</td>
+              <td>{{ enrollment.start_date }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No clients enrolled yet.</div>
+  {% endif %}
+{% endblock %}

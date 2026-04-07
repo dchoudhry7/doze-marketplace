@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {{ program.title }}
+{% endblock %}
+
+{% block content %}
+  <h1>{{ program.title }}</h1>
+
+  <p>
+    <strong>Description:</strong> {{ program.description }}
+  </p>
+  <p>
+    <strong>Duration:</strong> {{ program.duration_weeks }} weeks
+  </p>
+  <p>
+    <strong>Price:</strong> {{ program.price }}
+  </p>
+
+  <p>
+    <strong>Trainer:</strong> {{ program.trainer.user.username }}
+  </p>
+  <p>
+    <strong>Specialization:</strong> {{ program.trainer.specialization }}
+  </p>
+
+  <br />
+
+  {% if user.role == 'Client' %}
+    {% if is_enrolled %}
+      <p>
+        <strong>You are already enrolled in this program.</strong>
+      </p>
+    {% else %}
+      <a href="{% url 'enroll_program' program.id %}"><button>Enroll Now</button></a>
+    {% endif %}
+  {% else %}
+    <p>Login as client to enroll</p>
+  {% endif %}
+{% endblock %}

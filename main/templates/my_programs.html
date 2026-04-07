@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  My Programs
+{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">My Programs</h2>
+
+  {% if programs %}
+    <div class="row">
+      {% for program in programs %}
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title fw-bold">{{ program.title }}</h5>
+
+              <p>{{ program.description|truncatewords:15 }}</p>
+
+              <p>
+                <strong>Duration:</strong> {{ program.duration_weeks }} weeks
+              </p>
+
+              <p>
+                <strong>Price:</strong> ₹{{ program.price }}
+              </p>
+
+              <div class="mt-auto">
+                <a href="{% url 'edit_program' program.id %}" class="btn btn-dark btn-sm w-100 mb-2">Edit</a>
+
+                <a href="{% url 'delete_program' program.id %}" class="btn btn-dark btn-sm w-100">Delete</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">No programs created yet.</div>
+  {% endif %}
+{% endblock %}

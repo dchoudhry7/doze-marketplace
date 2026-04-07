@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Create Trainer Profile
+{% endblock %}
+
+{% block content %}
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow p-4">
+          <h2 class="text-center mb-4">Create Trainer Profile</h2>
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Bio</label>
+              <textarea name="bio" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Experience (years)</label>
+              <input type="number" name="experience" class="form-control" required />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold">Specialization</label>
+              <input type="text" name="specialization" class="form-control" required />
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-dark">Create Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

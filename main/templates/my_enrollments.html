@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  My Enrollments
+{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">My Enrollments</h2>
+
+  {% if enrollments %}
+    <div class="row">
+      {% for enrollment in enrollments %}
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ enrollment.program.title }}</h5>
+
+              <p>
+                <strong>Trainer:</strong> {{ enrollment.program.trainer.user.username }}
+              </p>
+
+              <p>
+                <strong>Duration:</strong> {{ enrollment.program.duration_weeks }} weeks
+              </p>
+
+              <p>
+                <strong>Price:</strong> ₹{{ enrollment.program.price }}
+              </p>
+
+              <p>
+                <small class="text-muted">Started: {{ enrollment.start_date }}</small>
+              </p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info">You have no enrollments yet.</div>
+  {% endif %}
+{% endblock %}

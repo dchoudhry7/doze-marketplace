@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Edit Program
+{% endblock %}
+
+{% block content %}
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow p-4">
+          <h1>Edit Program</h1>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="title">Title:</label>
+              <input class="form-control" type="text" id="title" name="title" value="{{ program.title }}" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="description">Description:</label>
+              <textarea class="form-control" id="description" name="description" required>{{ program.description }}</textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="duration_weeks">Duration (weeks):</label>
+              <input class="form-control" type="number" id="duration_weeks" name="duration_weeks" value="{{ program.duration_weeks }}" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold" for="price">Price:</label>
+              <input class="form-control" type="number" id="price" name="price" step="0.01" value="{{ program.price }}" required />
+            </div>
+            <div class="d-grid mb-3">
+              <button type="submit">Update Program</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Signup
+{% endblock %}
+
+{% block content %}
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card shadow p-4">
+          <h2 class="text-center mb-4">Signup</h2>
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Username</label>
+              <input type="text" name="username" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Password</label>
+              <input type="password" name="password" class="form-control" required />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold">Role</label>
+              <select name="role" class="form-select">
+                <option value="Client">Client</option>
+                <option value="Provider">Provider</option>
+              </select>
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-dark">Signup</button>
+            </div>
+
+            <p class="text-center mb-0">
+              Already have an account?
+              <a href="{% url 'login' %}">Login here</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

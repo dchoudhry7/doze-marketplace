@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Delete Program
+{% endblock %}
+
+{% block content %}
+  <h1>Delete Program</h1>
+  <p>Are you sure you want to delete the program "{{ program.title }}"?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+  </form>
+  <a href="{% url 'my_programs' %}">Cancel</a>
+{% endblock %}
