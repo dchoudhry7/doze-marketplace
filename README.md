@@ -46,10 +46,6 @@ This project demonstrates real-world backend concepts like role-based access, CR
 
 ## 📸 Screenshots
 
-> 📌 Place all screenshots inside a folder named `screenshots/`
-
----
-
 ### 🏠 Home Page
 
 ![Home](screenshots/home.png)
@@ -189,8 +185,6 @@ doze/
 ├── static/
 │   └── styles/css/style.css
 │
-├── media/
-├── screenshots/
 ├── manage.py
 └── README.md
 ```
@@ -217,7 +211,6 @@ doze/
 * Django messages framework
 * Template inheritance
 * Bootstrap UI integration
-* Media handling (optional)
 
 ---
 
@@ -262,7 +255,6 @@ This project is designed to be scalable and extensible.
 ## 👨‍💻 Author
 
 Dhairya Choudhry
-GitHub: https://github.com/dchoudhry7
 
 ---
 
