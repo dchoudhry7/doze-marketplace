@@ -16,6 +16,9 @@
         <span>🚀 New Programs Available</span>
         <span>💪 Train with Experts</span>
         <span>🔥 Special Discounts Live</span>
+        <span>🚀 New Programs Available</span>
+        <span>💪 Train with Experts</span>
+        <span>🔥 Special Discounts Live</span>
       </div>
     </div>
     <div class="container">
@@ -47,7 +50,13 @@
 
       <hr />
 
-      <h2 class="mb-4 fw-bold">Featured Programs</h2>
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0 fw-bold">Featured Programs</h2>
+        <div>
+          <a href="?sort=asc" class="btn btn-dark me-2">📈</a>
+          <a href="?sort=desc" class="btn btn-dark">📉</a>
+        </div>
+      </div>
 
       <div class="row">
         {% for program in programs %}

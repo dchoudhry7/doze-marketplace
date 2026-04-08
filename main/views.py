@@ -7,8 +7,18 @@ from django.contrib import messages
 
 # Create your views here.
 def home(request):
-    programs = Program.objects.select_related('trainer__user')[:6] 
-    return render(request, 'home.html', {'programs':programs})
+    sort = request.GET.get('sort')
+
+    programs = Program.objects.select_related('trainer__user')
+
+    if sort == 'asc':
+        programs = programs.order_by('price')
+    elif sort == 'desc':
+        programs = programs.order_by('-price')
+
+    programs = programs[:6]
+
+    return render(request, 'home.html', {'programs': programs})
 
 def user_signup(request):
     if request.method == 'POST':
@@ -57,6 +67,13 @@ def user_logout(request):
 # CLIENT VIEWS
 def program_list(request):
     programs = Program.objects.all()
+    sort = request.GET.get('sort')
+
+    if sort == 'asc':
+        programs = programs.order_by('price')
+    elif sort == 'desc':
+        programs = programs.order_by('-price')
+
     return render(request, 'program_list.html', {'programs': programs})
 
 @login_required
