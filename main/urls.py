@@ -16,4 +16,11 @@ urlpatterns = [
     path('program/<int:program_id>/', views.program_detail, name='program_detail'),
     path('edit-program/<int:program_id>/', views.edit_program, name='edit_program'),
     path('delete-program/<int:program_id>/', views.delete_program, name='delete_program'),
+    path('api/programs/', views.api_program_list),
+    path('api/program/<int:program_id>/', views.api_program_detail),
+    path('api/program/create/', views.api_create_program),
+    path('api/program/update/<int:program_id>/', views.api_update_program),
+    path('api/program/delete/<int:program_id>/', views.api_delete_program),
+    path('api/login/', views.api_login),
+    path('api/logout/', views.api_logout),
 ]

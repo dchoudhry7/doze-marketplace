@@ -4,6 +4,13 @@ from main.models import Enrollment, Program, TrainerProfile, User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from .serializers import ProgramSerializer
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework import status
+from rest_framework.authtoken.models import Token
 
 # Create your views here.
 def home(request):
@@ -269,3 +276,107 @@ def program_detail(request, program_id):
         is_enrolled = Enrollment.objects.filter(client=request.user, program=program).exists()
 
     return render(request, 'program_detail.html', {'program': program, 'is_enrolled': is_enrolled})
+
+@api_view(['GET'])
+def api_program_list(request):
+    programs = Program.objects.all()
+    serializer = ProgramSerializer(programs, many=True)
+    return Response(serializer.data)
+
+@api_view(['GET'])
+def api_program_detail(request, program_id):
+    program = get_object_or_404(Program, id=program_id)
+    serializer = ProgramSerializer(program)
+    return Response(serializer.data)
+
+# @api_view(['POST'])
+# @permission_classes([IsAuthenticated])
+# def api_create_program(request):
+
+#     serializer = ProgramSerializer(data=request.data)
+
+#     if serializer.is_valid():
+#         serializer.save()
+#         return Response(serializer.data)
+
+#     return Response(serializer.errors)
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def api_create_program(request):
+
+    user = request.user
+
+    if user.role != 'PROVIDER':
+        return Response({"error": "Only providers can create programs."}, status=403)
+
+    if not user.is_approved:
+        return Response({"error": "Your account is not approved."}, status=403)
+
+    trainer = get_object_or_404(TrainerProfile, user=user)
+
+    data = request.data.copy()
+    data['trainer'] = trainer.id
+
+    serializer = ProgramSerializer(data=data)
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=201)
+
+    return Response(serializer.errors, status=400)
+
+@api_view(['PUT'])
+@permission_classes([IsAuthenticated])
+def api_update_program(request, program_id):
+
+    program = get_object_or_404(Program, id=program_id)
+
+    if program.trainer.user != request.user:
+        return Response({"error": "Not allowed"}, status=403)
+
+    serializer = ProgramSerializer(program, data=request.data)
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+
+    return Response(serializer.errors, status=400)
+
+@api_view(['PUT'])
+@permission_classes([IsAuthenticated])
+def api_delete_program(request, program_id):
+
+    program = get_object_or_404(Program, id=program_id)
+
+    if program.trainer.user != request.user:
+        return Response({"error": "Not allowed"}, status=403)
+
+    program.delete()
+
+    return Response({"message": "Program deleted successfully"}, status=204)
+
+@api_view(['POST'])
+def api_login(request):
+
+    username = request.data.get('username')
+    password = request.data.get('password')
+
+    user = authenticate(username=username, password=password)
+
+    if user is not None:
+        token, created = Token.objects.get_or_create(user=user)
+
+        return Response({
+            'token': token.key
+        })
+
+    return Response({'error': 'Invalid credentials'}, status=400)
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def api_logout(request):
+
+    request.user.auth_token.delete()
+
+    return Response({"message": "Logged out successfully"})
