@@ -48,73 +48,81 @@ This project demonstrates real-world backend concepts like role-based access, CR
 
 ### 🏠 Home Page
 
-![Home](screenshots/home.png)
+![Home](assets/Screenshot%20(871).png)
+![Home](assets/Screenshot%20(872).png)
+![Home](assets/Screenshot%20(883).png)
 
 ---
 
 ### 🛒 Program Listing
 
-![Programs](screenshots/program_list.png)
+![Programs](assets/Screenshot%20(873).png)
 
 ---
 
 ### 📄 Program Detail Page
 
-![Program Detail](screenshots/program_detail.png)
+![Program Detail](assets/Screenshot%20(880).png)
 
 ---
 
 ### 🔐 Signup Page
 
-![Signup](screenshots/signup.png)
+![Signup](assets/Screenshot%20(882).png)
 
 ---
 
 ### 🔐 Login Page
 
-![Login](screenshots/login.png)
+![Login](assets/Screenshot%20(881).png)
 
 ---
 
 ### 👤 Client Dashboard (My Enrollments)
 
-![Client Dashboard](screenshots/my_enrollments.png)
+![Client Dashboard](assets/Screenshot%20(879).png)
 
 ---
 
 ### 🧑‍🔧 Trainer Dashboard
 
-![Trainer Dashboard](screenshots/trainer_dashboard.png)
+![Trainer Dashboard](assets/Screenshot%20(874).png)
 
 ---
 
 ### ➕ Create Program
 
-![Create Program](screenshots/create_program.png)
+![Create Program](assets/Screenshot%20(876).png)
 
 ---
 
 ### 📋 My Programs (Provider)
 
-![My Programs](screenshots/my_programs.png)
+![My Programs](assets/Screenshot%20(875).png)
 
 ---
 
 ### ✏️ Edit Program
 
-![Edit Program](screenshots/edit_program.png)
+![Edit Program](assets/Screenshot%20(877).png)
 
 ---
 
 ### ❌ Delete Program
 
-![Delete Program](screenshots/delete_program.png)
+![Delete Program](assets/Screenshot%20(878).png)
 
 ---
 
 ### 🧑‍🏋️ Trainer Profile Creation
 
-![Trainer Profile](screenshots/trainer_profile.png)
+![Trainer Profile](assets/Screenshot%20(885).png)
+
+---
+
+### ⚙️ Admin Panel
+
+![Admin Panel](assets/Screenshot%20(884).png)
 
 ---
 
