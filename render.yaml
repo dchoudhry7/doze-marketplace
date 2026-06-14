@@ -1,0 +1,26 @@
+databases:
+  - name: dozedb
+    databaseName: doze
+    user: dozeuser
+    plan: free
+
+services:
+  - type: web
+    name: doze-web
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn doze.wsgi:application"
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dozedb
+          property: connectionString
+      - key: DJANGO_SETTINGS_MODULE
+        value: doze.settings
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: "doze-web.onrender.com"
