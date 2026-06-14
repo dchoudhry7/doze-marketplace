@@ -34,6 +34,17 @@ if RENDER_EXTERNAL_HOSTNAME:
 if DEBUG:
     ALLOWED_HOSTS.extend(['localhost', 'localhost:8000', '[::1]'])
 
+CSRF_TRUSTED_ORIGINS = []
+for host in ALLOWED_HOSTS:
+    host = host.strip()
+    if host:
+        if not host.startswith(('http://', 'https://')):
+            CSRF_TRUSTED_ORIGINS.append(f"https://{host}")
+            CSRF_TRUSTED_ORIGINS.append(f"http://{host}")
+        else:
+            CSRF_TRUSTED_ORIGINS.append(host)
+
+
 
 # Application definition
 

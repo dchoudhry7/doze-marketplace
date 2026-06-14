@@ -16,7 +16,16 @@ def create_admin():
         return
         
     if User.objects.filter(username=username).exists():
-        print(f"Superuser '{username}' already exists. Skipping creation.")
+        print(f"User '{username}' already exists. Updating credentials/status...")
+        user = User.objects.get(username=username)
+        user.set_password(password)
+        user.email = email
+        user.is_staff = True
+        user.is_superuser = True
+        user.is_approved = True
+        user.role = 'Provider'
+        user.save()
+        print(f"User '{username}' updated successfully!")
     else:
         User.objects.create_superuser(
             username=username,
@@ -26,6 +35,7 @@ def create_admin():
             is_approved=True
         )
         print(f"Superuser '{username}' created successfully!")
+
 
 if __name__ == '__main__':
     create_admin()
