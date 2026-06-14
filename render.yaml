@@ -6,7 +6,7 @@ databases:
 
 services:
   - type: web
-    name: doze-web
+    name: doze-marketplace
     env: python
     buildCommand: "./build.sh"
     startCommand: "gunicorn doze.wsgi:application"
@@ -23,4 +23,4 @@ services:
       - key: DJANGO_DEBUG
         value: "False"
       - key: DJANGO_ALLOWED_HOSTS
-        value: "doze-web.onrender.com"
+        value: "doze-marketplace.onrender.com"
