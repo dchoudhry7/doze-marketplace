@@ -7,13 +7,36 @@ def create_admin():
     
     from main.models import User
     
-    username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'admin')
-    email = os.environ.get('DJANGO_SUPERUSER_EMAIL', 'admin@doze.com')
-    password = os.environ.get('DJANGO_SUPERUSER_PASSWORD')
+    # Diagnostic logs
+    from django.conf import settings
+    db_engine = settings.DATABASES['default']['ENGINE']
+    print(f"[SUPERUSER SCRIPT] Database engine in use: {db_engine}")
+    if 'sqlite3' in db_engine:
+        print("[SUPERUSER SCRIPT] WARNING: Using SQLite database on Render! Database changes may be lost on redeploy/restart.")
+
+    username = os.environ.get('DJANGO_SUPERUSER_USERNAME') or \
+               os.environ.get('SUPERUSER_USERNAME') or \
+               os.environ.get('ADMIN_USERNAME') or \
+               os.environ.get('username') or \
+               'admin'
+               
+    email = os.environ.get('DJANGO_SUPERUSER_EMAIL') or \
+            os.environ.get('SUPERUSER_EMAIL') or \
+            os.environ.get('ADMIN_EMAIL') or \
+            os.environ.get('email') or \
+            'admin@doze.com'
+            
+    password = os.environ.get('DJANGO_SUPERUSER_PASSWORD') or \
+               os.environ.get('SUPERUSER_PASSWORD') or \
+               os.environ.get('ADMIN_PASSWORD') or \
+               os.environ.get('password')
     
     if not password:
-        print("DJANGO_SUPERUSER_PASSWORD environment variable is not set. Skipping superuser creation.")
+        print("[SUPERUSER SCRIPT] Error: No password environment variable found! (Checked DJANGO_SUPERUSER_PASSWORD, SUPERUSER_PASSWORD, ADMIN_PASSWORD, password). Skipping superuser creation/update.")
         return
+    else:
+        print(f"[SUPERUSER SCRIPT] Password found. Proceeding with user: {username}")
+
         
     if User.objects.filter(username=username).exists():
         print(f"User '{username}' already exists. Updating credentials/status...")
